@@ -3,7 +3,6 @@
 nextflow.enable.types = true
 
 
-// use include to make your module processes available here
 
 include {FASTQC} from './modules/fastqc'
 include {STAR_INDEX} from './modules/star_index'
