@@ -1,8 +1,4 @@
 
-> **Note:** Sections marked **Instructions:** are scaffolding to guide you. Delete every
-> instruction block (and the Example Table) once you've filled in the section, so the final
-> document contains only your specifications.
-
 # Provided Diagram
 
 ```mermaid
@@ -67,18 +63,11 @@ flowchart TD
 
 # Objective
 
-> **Instructions:** Based on the diagram above, write a short paragraph describing the
-> workflow. You can use the template from the first project as inspiration.
->
 > *The read data will be indexed with the reference genome and then aligned to the reference genome. Then after processing steps as going from SAM to BAM files then to BigWig files with the coverage tracks that can be used to calculate read coverage. Findpeaks and Pos2Bed can be used to annotate the peaks and find the motifs.   *
 
 # Inputs
 
-> **Instructions:** Describe the starting data, including:
->
-> 1. How many samples?
-> 2. Where and how are the samples recorded? (i.e. a samplesheet with columns named X, Y, Z, etc.)
->
+
 > *There are two samples, with each sample having the INPUT and IP. The sample are recording in a spreadsheet `full_samplesheet.csv` with the prefix being `INPUT ` or `IP` then `rep1` or `rep2`*
 
 # Outputs
@@ -100,11 +89,6 @@ Per pipeline run:
 
 
 # Pipeline Steps
-
-> **Instructions:** Fill in one row per process in the pipeline. Derive the step list from the
-> Objective and Outputs sections above. "Depends on" should name the upstream step(s) whose output
-> this step consumes (used for wiring channels). Try to list only the minimum set of files needed
-> for the next step. 
 
 
 ## Pipeline Table
@@ -131,13 +115,13 @@ Per pipeline run:
 | Annotate peaks | params.genome, blacklist filtered, params.gtf | blacklist filtered |
 | Signal matrix | IP bigwigs, UCSC BED file| sam coverage, samtools |
 | Signal profile | .matrix file |computeMatrix |
+
 # Development Workflow
 
 Every process defines a `stub:` run that produces placeholder output files. All of
 the stub runs should use the name from the CSV to identify outputs by their name.
 
 # Environment and Reproducibility
-For this project, we are switching over to using Docker containers through Singularity.
 
 | Tool | Env file | Version |
 |---|---|---|
@@ -165,7 +149,6 @@ For this project, we are switching over to using Docker containers through Singu
 
 The stub-run correctly produces named placeholder outputs for each row in the original CSV.
 
-# Out of Scope
 
 
 # Validation Table
